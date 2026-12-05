@@ -327,7 +327,7 @@
     if (answerRow?.answers) {
       currentAnswers = answerRow.answers;
       currentReflection = buildReflection(currentAnswers);
-      ownShared = true;
+      ownShared = false;
     }
 
     history.replaceState({}, "", window.location.pathname + "?session=" + encodeURIComponent(sessionId));
@@ -343,10 +343,11 @@
       '<div class="person-chip"><div><strong>' + escapeHtml(person.display_name) + '</strong><br><span>' + escapeHtml(person.age) + ' سنة</span></div><em>' + (person.user_id === currentUser.id ? "أنت" : (person.role === "initiator" ? "صاحب الدعوة" : "الطرف التاني")) + '</em></div>'
     ).join("") + (people.length < 2 ? '<div class="person-chip"><div><strong>مستنيين الطرف التاني</strong><br><span>هيظهر هنا بعد قبول الدعوة</span></div><em>في انتظار الانضمام</em></div>' : "");
 
-    $("#inviteCodeLabel").textContent = currentInviteCode || "اتحفظ قبل كده";
+    const isOwner = currentSession.created_by === currentUser.id;
+    $("#inviteCodeLabel").textContent = currentInviteCode || (isOwner ? "اتحفظ قبل كده" : "تم الانضمام");
     $("#inviteHint").textContent = currentInviteCode
       ? "الكود ده صالح لدعوة شخص واحد، واحتفظ بيه في مكان آمن."
-      : "لو محتاج رابط جديد، أنشئ مساحة جديدة. الكود مش بيتعرض من قاعدة البيانات.";
+      : (isOwner ? "لو الكود ضاع، أنشئ مساحة جديدة. الكود مش بيتعرض من قاعدة البيانات." : "أنت انضميت للمساحة. كود الدعوة خاص بصاحب المساحة.");
     $("#copyInviteButton").disabled = !currentInviteCode;
 
     if (currentAnswers) {
