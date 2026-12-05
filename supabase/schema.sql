@@ -282,9 +282,14 @@ $$;
 revoke all on function public.join_love_session(text) from public, anon;
 grant execute on function public.join_love_session(text) to authenticated;
 
--- Newly created Data API tables may not be exposed automatically.
--- Keep the public schema exposed in Supabase Data API settings, then these
--- limited grants plus RLS control access to each row.
+-- Remove any project-wide/default anonymous grants from these private-by-ownership tables.
+-- Anonymous Auth users assume the authenticated role after sign-in; unauthenticated
+-- requests using the anon role must not access these tables directly.
+revoke all on public.love_sessions, public.love_participants,
+  public.love_answers, public.love_shared_results from anon, public;
+
+-- Keep the public schema exposed in Supabase Data API settings. Explicit grants
+-- plus RLS control access to each row for signed-in (including anonymous-auth) users.
 grant usage on schema public to authenticated;
 grant select, insert on public.love_sessions to authenticated;
 grant select, insert on public.love_participants to authenticated;
