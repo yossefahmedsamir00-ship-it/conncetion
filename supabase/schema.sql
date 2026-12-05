@@ -55,6 +55,16 @@ create index if not exists love_answers_owner_idx
   on public.love_answers(session_id, user_id);
 create index if not exists love_shared_results_session_idx
   on public.love_shared_results(session_id);
+create index if not exists love_sessions_created_by_idx
+  on public.love_sessions(created_by);
+create index if not exists love_sessions_partner_user_id_idx
+  on public.love_sessions(partner_user_id);
+create index if not exists love_participants_user_id_idx
+  on public.love_participants(user_id);
+create index if not exists love_answers_user_id_idx
+  on public.love_answers(user_id);
+create index if not exists love_shared_results_user_id_idx
+  on public.love_shared_results(user_id);
 
 alter table public.love_sessions enable row level security;
 alter table public.love_participants enable row level security;
