@@ -10,10 +10,11 @@
 - النشر التلقائي مضاف في `.github/workflows/pages.yml`.
 
 لتفعيل GitHub Pages أول مرة:
-1. افتح Settings داخل المستودع.
-2. افتح Pages.
-3. من Build and deployment اختر GitHub Actions كمصدر.
-4. افتح تبويب Actions وتأكد أن Deploy static site to GitHub Pages انتهى بنجاح.
+1. افتح [إعدادات Pages للمستودع](https://github.com/yossefahmedsamir00-ship-it/conncetion/settings/pages).
+2. من Build and deployment اختر GitHub Actions كمصدر ثم احفظ.
+3. افتح [آخر تشغيل للـ Workflow](https://github.com/yossefahmedsamir00-ship-it/conncetion/actions/workflows/pages.yml) وأعد تشغيله بعد التفعيل إذا لم يبدأ تلقائيًا.
+
+ملاحظة: تكامل GitHub الحالي لا يملك صلاحية إنشاء Pages site تلقائيًا؛ لازم تفعيل المصدر مرة واحدة من إعدادات المستودع. قبل التفعيل، رابط Pages لن يكون منشورًا.
 
 ## Supabase المتصل
 
