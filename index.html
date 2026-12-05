@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="مساحة هادئة تساعد كل شخص يفهم مشاعره واتجاهه في العلاقة بالحوار والوضوح.">
+  <title>بين قلبين | مساحة لفهم المشاعر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="بين قلبين - الصفحة الرئيسية">
+      <span class="brand-mark">♡</span>
+      <span>بين قلبين</span>
+    </a>
+    <span class="top-note">مساحة للوضوح والاحترام</span>
+  </header>
+
+  <main class="shell">
+    <section id="setupView" class="view">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> حوار صادق، من غير أحكام</div>
+        <h1>مش بنقرأ القلوب…<br><span>بنساعدك تسمعها.</span></h1>
+        <p class="hero-copy">مساحة ليك وللطرف التاني، كل واحد يجاوب بصراحة وبراحته، وبعدها تشوفوا اتجاه المشاعر والاحتياجات بشكل أوضح.</p>
+        <div class="hero-tags"><span>خصوصية</span><span>إجابات منفصلة</span><span>مشاركة باختيارك</span></div>
+      </div>
+
+      <div class="setup-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><h2>ابدأ مساحة جديدة</h2><p>سجّل بياناتك الأساسية وأنشئ دعوة للطرف التاني.</p></div>
+          </div>
+          <form id="createForm" class="form-stack">
+            <label>اسمك الأول فقط<input id="createName" name="name" maxlength="24" required placeholder="مثال: يوسف" autocomplete="given-name"></label>
+            <label>سنك<input id="createAge" name="age" type="number" min="13" max="99" required placeholder="السن بالأرقام" inputmode="numeric"></label>
+            <label>نوع العلاقة
+              <select id="relationshipType" required>
+                <option value="">اختار نوع العلاقة</option>
+                <option value="crush">إعجاب أو تعارف</option>
+                <option value="relationship">علاقة عاطفية</option>
+                <option value="friendship">صداقة قريبة</option>
+                <option value="unclear">لسه بنحدد طبيعة العلاقة</option>
+                <option value="other">نوع آخر</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">إنشاء مساحة ودعوة الطرف التاني <span>←</span></button>
+          </form>
+        </article>
+
+        <article class="panel panel-secondary">
+          <div class="panel-heading">
+            <span class="step-number muted-number">02</span>
+            <div><h2>معاك كود دعوة؟</h2><p>ادخل الكود اللي وصلك عشان تنضم وتجاوب بشكل مستقل.</p></div>
+          </div>
+          <form id="joinForm" class="form-stack">
+            <label>كود الدعوة<input id="inviteCode" maxlength="24" required placeholder="اكتب كود الدعوة" autocomplete="off" autocapitalize="characters"></label>
+            <label>اسمك الأول فقط<input id="joinName" maxlength="24" required placeholder="اسمك" autocomplete="given-name"></label>
+            <label>سنك<input id="joinAge" type="number" min="13" max="99" required placeholder="السن بالأرقام" inputmode="numeric"></label>
+            <button class="btn btn-outline" type="submit">انضم للمساحة <span>←</span></button>
+          </form>
+        </article>
+      </div>
+
+      <aside class="privacy-note">
+        <span class="lock-icon">⌑</span>
+        <div><strong>خصوصيتكم مهمة</strong><p>استخدموا الاسم الأول فقط، وما تكتبوش أرقام تليفونات أو عناوين أو أسرار شديدة الخصوصية. إجابات كل شخص خاصة به، واللي بيتشارك مع الطرف التاني هو ملخص اختياري فقط.</p></div>
+      </aside>
+      <p id="setupStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="sessionView" class="view" hidden>
+      <div class="session-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> مساحتكم الخاصة</div>
+          <h1 class="session-title">خلّوا الكلام أوضح.</h1>
+          <p id="sessionSubtitle" class="hero-copy small-copy">كل واحد يجاوب من وجهة نظره، من غير ضغط.</p>
+        </div>
+        <button id="backButton" class="btn btn-quiet" type="button">الصفحة الرئيسية</button>
+      </div>
+
+      <div class="session-grid">
+        <aside class="panel side-panel">
+          <h2>تفاصيل المساحة</h2>
+          <div id="participantsList" class="participants"></div>
+          <div class="invite-box">
+            <span class="micro-label">كود دعوة الطرف التاني</span>
+            <strong id="inviteCodeLabel">••••••••</strong>
+            <button id="copyInviteButton" class="btn btn-outline btn-small" type="button">نسخ رابط الدعوة</button>
+            <p id="inviteHint" class="hint">احتفظ بالكود وشاركه مع الشخص المقصود فقط.</p>
+          </div>
+          <div class="privacy-mini"><span>🔒</span><p>إجاباتك لا تظهر للطرف التاني. تقدر تشارك ملخص اتجاهك فقط، وقت ما تكون مستعد.</p></div>
+        </aside>
+
+        <section class="panel questionnaire-panel">
+          <div class="panel-heading">
+            <span class="step-number">✦</span>
+            <div><h2>أسئلة لفهم مشاعرك</h2><p>اختار الإجابة الأقرب ليك دلوقتي. مفيش إجابة صح أو غلط.</p></div>
+          </div>
+          <form id="answersForm">
+            <div id="questions" class="questions"></div>
+            <button class="btn btn-primary full-button" type="submit">احفظ إجاباتي وشوف قراءتي <span>←</span></button>
+          </form>
+          <p id="answerStatus" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section id="reflectionPanel" class="panel reflection-panel" hidden>
+        <div class="reflection-top"><span class="reflection-symbol">✧</span><div><span class="micro-label">قراءتك الشخصية</span><h2 id="reflectionTitle">اتجاهك الحالي</h2></div></div>
+        <p id="reflectionText" class="reflection-text"></p>
+        <div class="share-row">
+          <div><strong>مشاركة الملخص فقط</strong><p>الطرف التاني هيشوف اتجاهك والملخص، مش إجابات الأسئلة.</p></div>
+          <button id="shareButton" class="btn btn-outline" type="button">مشاركة الملخص</button>
+        </div>
+        <p id="shareStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="partnerPanel" class="panel partner-panel" hidden>
+        <div class="panel-heading">
+          <span class="step-number">♡</span>
+          <div><h2>الملخص اللي الطرف التاني اختار يشاركه</h2><p>المعروض هنا مشاركة صريحة منه/منها فقط.</p></div>
+        </div>
+        <div id="partnerSummary" class="partner-summary"></div>
+        <div id="comparisonNote" class="comparison-note" hidden></div>
+      </section>
+      <p class="disclaimer">الموقع مش جهاز كشف كذب، ومش بيقدر يعرف النوايا أو يثبت الحب. دي قراءة انعكاسية مبنية على إجابات الشخص نفسه في الوقت الحالي، وأفضل فهم بييجي من حوار مباشر وآمن ومحترم.</p>
+    </section>
+
+    <footer class="footer">
+      <span>بين قلبين</span>
+      <span>الوضوح أهم من التخمين.</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
