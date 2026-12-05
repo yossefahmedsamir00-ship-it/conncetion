@@ -5,16 +5,13 @@
 ## المستودع والنشر
 
 - Repository: https://github.com/yossefahmedsamir00-ship-it/conncetion
-- Website: https://yossefahmedsamir00-ship-it.github.io/conncetion/
-- Stack: HTML + CSS + Vanilla JavaScript + Supabase Auth + Supabase Postgres.
-- النشر التلقائي مضاف في `.github/workflows/pages.yml`.
+- Website: https://kndqyctegqypvxzdydcy.supabase.co/functions/v1/bayn-albeen
+- Health endpoint: https://kndqyctegqypvxzdydcy.supabase.co/functions/v1/bayn-albeen/health
+- Stack: HTML + CSS + Vanilla JavaScript + Supabase Auth + Supabase Postgres + Supabase Edge Functions.
+- الموقع منشور عبر Edge Function عامة `bayn-albeen` (الإصدار 2).
+- المصدر الكامل للواجهة في ملفات الجذر، ومصدر Edge Function المنشور محفوظ في `supabase/functions/bayn-albeen/index.ts`.
 
-لتفعيل GitHub Pages أول مرة:
-1. افتح [إعدادات Pages للمستودع](https://github.com/yossefahmedsamir00-ship-it/conncetion/settings/pages).
-2. من Build and deployment اختر GitHub Actions كمصدر ثم احفظ.
-3. افتح [آخر تشغيل للـ Workflow](https://github.com/yossefahmedsamir00-ship-it/conncetion/actions/workflows/pages.yml) وأعد تشغيله بعد التفعيل إذا لم يبدأ تلقائيًا.
-
-ملاحظة: تكامل GitHub الحالي لا يملك صلاحية إنشاء Pages site تلقائيًا؛ لازم تفعيل المصدر مرة واحدة من إعدادات المستودع. قبل التفعيل، رابط Pages لن يكون منشورًا.
+ملاحظة: GitHub Pages لم يتم تفعيله بسبب عدم توفر صلاحية إنشاء Pages site في اتصال GitHub الحالي. النشر الحالي يتم مباشرة عبر Supabase، ويظل GitHub هو مستودع المصدر.
 
 ## Supabase المتصل
 
