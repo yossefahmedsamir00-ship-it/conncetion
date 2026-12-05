@@ -110,8 +110,8 @@ with check (
     from public.love_sessions s
     where s.id = love_participants.session_id
       and (
-        s.created_by = (select auth.uid())
-        or s.partner_user_id = (select auth.uid())
+        (love_participants.role = 'initiator' and s.created_by = (select auth.uid()))
+        or (love_participants.role = 'partner' and s.partner_user_id = (select auth.uid()))
       )
   )
 );
