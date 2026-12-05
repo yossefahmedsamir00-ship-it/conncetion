@@ -276,14 +276,23 @@
       });
       if (error) throw error;
 
-      const { error: profileError } = await supabase.from("love_participants").upsert({
-        session_id: sessionId,
-        user_id: user.id,
-        display_name: profile.name,
-        age: profile.age,
-        role: "partner"
-      }, { onConflict: "session_id,user_id" });
-      if (profileError) throw profileError;
+      const { data: existingProfile, error: existingProfileError } = await supabase
+        .from("love_participants")
+        .select("id")
+        .eq("session_id", sessionId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (existingProfileError) throw existingProfileError;
+      if (!existingProfile) {
+        const { error: profileError } = await supabase.from("love_participants").insert({
+          session_id: sessionId,
+          user_id: user.id,
+          display_name: profile.name,
+          age: profile.age,
+          role: "partner"
+        });
+        if (profileError) throw profileError;
+      }
       await loadSession(sessionId);
       showToast("انضميت للمساحة. إجاباتك هتفضل خاصة بيك.");
     } catch (error) {
